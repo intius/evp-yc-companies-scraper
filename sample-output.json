@@ -1,0 +1,265 @@
+[
+  {
+    "id": 756,
+    "name": "Numerion Labs",
+    "slug": "numerion-labs",
+    "url": "https://www.ycombinator.com/companies/numerion-labs",
+    "website": "https://www.numerionlabs.ai",
+    "logoUrl": "https://bookface-images.s3.amazonaws.com/small_logos/c3b218096497a702becc32895ca1b21c4cae78bd.png",
+    "oneLiner": "Artificial intelligence for drug discovery.",
+    "longDescription": "Numerion Labs is an AI-native company accelerating the discovery of life-saving medicines through the development and use of cutting-edge machine learning algorithms. The company unites computational chemistry, structural biology, and medicinal chemistry to pioneer the next generation of AI-driven drug discovery platforms.",
+    "batch": "W15",
+    "status": "Active",
+    "teamSize": 67,
+    "industries": [
+      "Healthcare",
+      "Drug Discovery and Delivery"
+    ],
+    "tags": [
+      "AI-powered Drug Discovery",
+      "Biotech",
+      "Deep Learning",
+      "Drug discovery",
+      "Oncology"
+    ],
+    "regions": [
+      "United States of America",
+      "America / Canada",
+      "Remote",
+      "Partly Remote"
+    ],
+    "locations": [
+      "San Francisco"
+    ],
+    "jobsCount": 0,
+    "contactPageUrl": "https://numerionlabs.ai/contact-us/",
+    "twitterUrl": "https://twitter.com/atomwiseinc",
+    "linkedinUrl": "https://www.linkedin.com/company/atomwise/",
+    "searchQuery": "artificial intelligence"
+  },
+  {
+    "id": 29709,
+    "name": "Substrate",
+    "slug": "substrate",
+    "url": "https://www.ycombinator.com/companies/substrate",
+    "website": "https://www.substrate.cc/",
+    "logoUrl": "https://bookface-images.s3.amazonaws.com/small_logos/393d53ff8accd94443d46e0fdfdbb6f561ff709d.png",
+    "oneLiner": "Artificial Intelligence for your medical billing team",
+    "longDescription": "Substrate's AI agents automate the click-work & data entry in revenue cycle management. Our agents perform repetitive and time-consuming tasks on behalf of medical billers, significantly increasing efficiency and reducing errors.",
+    "batch": "S24",
+    "status": "Active",
+    "teamSize": 2,
+    "industries": [
+      "B2B"
+    ],
+    "regions": [
+      "United States of America",
+      "America / Canada",
+      "Remote",
+      "Fully Remote"
+    ],
+    "locations": [
+      "San Francisco"
+    ],
+    "badges": [
+      "highlightBlack"
+    ],
+    "jobsCount": 0,
+    "founders": [
+      "Inderpal Singh (Founder/CEO)",
+      "Ayo Omojola (Founder)"
+    ],
+    "founderNames": [
+      "Inderpal Singh",
+      "Ayo Omojola"
+    ],
+    "founderTitles": [
+      "Founder/CEO",
+      "Founder"
+    ],
+    "founderLinkedinUrls": [
+      "https://linkedin.com/in/inderpals",
+      "https://linkedin.com/in/omojola"
+    ],
+    "founderXUrls": [
+      "https://www.twitter.com/inderpal",
+      "http://twitter.com/ay_o"
+    ],
+    "careersUrl": "https://www.ycombinator.com/companies/substrate/jobs/",
+    "contactPageUrl": "https://www.substrate.cc/solutions/contact-center",
+    "yearFounded": 2024,
+    "twitterUrl": "http://x.com/substrate_cc",
+    "linkedinUrl": "https://www.linkedin.com/company/102684967",
+    "searchQuery": "artificial intelligence"
+  },
+  {
+    "id": 28980,
+    "name": "Osium AI",
+    "slug": "osium-ai",
+    "url": "https://www.ycombinator.com/companies/osium-ai",
+    "website": "https://osium.ai/",
+    "logoUrl": "https://bookface-images.s3.amazonaws.com/small_logos/17409239d13cf1106205231c915b030f64bc868e.png",
+    "oneLiner": "Speed up materials innovation with Artificial Intelligence",
+    "longDescription": "Our AI-powered software enables materials R&D engineers to design new materials much faster. To date, manufacturing companies rely on trial-and-error and manual approaches to develop new materials. This is a tedious and time-consuming process. Yet, carbon neutrality requirements urge manufacturers to adopt greener and lighter materials to decarbonize the industry.",
+    "batch": "S23",
+    "status": "Active",
+    "teamSize": 2,
+    "industries": [
+      "B2B"
+    ],
+    "regions": [
+      "France",
+      "Europe"
+    ],
+    "locations": [
+      "Paris, France"
+    ],
+    "badges": [
+      "highlightWomen",
+      "isHiring"
+    ],
+    "isHiring": true,
+    "jobsCount": 3,
+    "jobTitles": [
+      "Full-stack engineer at Osium AI (S23)",
+      "AI Engineer at Osium AI (YC S23)",
+      "Data Scientist at Osium AI (YC S23)"
+    ],
+    "founders": [
+      "Sarah Najmark (Founder)"
+    ],
+    "founderNames": [
+      "Sarah Najmark"
+    ],
+    "founderTitles": [
+      "Founder"
+    ],
+    "founderLinkedinUrls": [
+      "https://linkedin.com/in/sarah-najmark-706b80131"
+    ],
+    "careersUrl": "https://osium.ai/careers",
+    "yearFounded": 2023,
+    "linkedinUrl": "https://www.linkedin.com/company/osiumai",
+    "searchQuery": "artificial intelligence"
+  },
+  {
+    "id": 1734,
+    "name": "Jasper.ai",
+    "slug": "jasper-ai",
+    "url": "https://www.ycombinator.com/companies/jasper-ai",
+    "website": "https://jasper.ai",
+    "logoUrl": "https://bookface-images.s3.amazonaws.com/small_logos/18b90074b86630e3f25f2673c29d94e8c03c9018.png",
+    "oneLiner": "Jasper is a leader in creating content using Artificial Intelligence",
+    "longDescription": "Launched in February 2021, Jasper is an AI content platform that helps creators and companies of all types expand their creative potential. Over 105,000 active customers are using Jasper to break through writer’s block, repackage their content, create original art, and adjust writing for language and tone. The interest in AI continues to grow and we are at the forefront of teaching the world how...",
+    "batch": "W18",
+    "status": "Active",
+    "teamSize": 195,
+    "industries": [
+      "B2B"
+    ],
+    "tags": [
+      "Generative AI",
+      "AI",
+      "Conversational AI"
+    ],
+    "regions": [
+      "United States of America",
+      "America / Canada",
+      "Remote",
+      "Partly Remote"
+    ],
+    "locations": [
+      "Austin, TX, USA"
+    ],
+    "jobsCount": 0,
+    "founders": [
+      "Chris Hull (Founder/Vice President of Customer Success)",
+      "JP Morgan (Founder/CTO)",
+      "Dave Rogenmoser (Founder)"
+    ],
+    "founderNames": [
+      "Chris Hull",
+      "JP Morgan",
+      "Dave Rogenmoser"
+    ],
+    "founderTitles": [
+      "Founder/Vice President of Customer Success",
+      "Founder/CTO",
+      "Founder"
+    ],
+    "founderLinkedinUrls": [
+      "https://www.linkedin.com/in/chrishull7",
+      "https://www.linkedin.com/in/jpamorgan",
+      "https://www.linkedin.com/in/daverogenmoser"
+    ],
+    "founderXUrls": [
+      "https://twitter.com/jpamorgan",
+      "https://twitter.com/DaveRogenmoser"
+    ],
+    "careersUrl": "https://jasper.ai/careers",
+    "contactPageUrl": "https://jasper.ai/contact-support",
+    "yearFounded": 2021,
+    "twitterUrl": "https://twitter.com/heyjasperai",
+    "linkedinUrl": "http://www.linkedin.com/company/heyjasperai",
+    "searchQuery": "artificial intelligence"
+  },
+  {
+    "id": 988,
+    "name": "iSono Health",
+    "slug": "isono-health",
+    "url": "https://www.ycombinator.com/companies/isono-health",
+    "website": "http://www.isonohealth.com",
+    "logoUrl": "https://bookface-images.s3.amazonaws.com/small_logos/d92dab4a543fbdafaf35d8ee128bd09f103d392c.png",
+    "oneLiner": "AI-powered platform for Accessible and Personalized Breast Health…",
+    "longDescription": "The iSono Health platform combines automated 3D ultrasound technology with cloud computation and artificial intelligence to empower women and their physicians with early detection and monitoring of breast cancer. Our patented compact ultrasound scanner captures 3D images through automatic scanning of whole breast volume in 1 min. The device connects to a smartphone/tablet/laptop and is controlled...",
+    "batch": "W16",
+    "status": "Active",
+    "teamSize": 9,
+    "industries": [
+      "Healthcare",
+      "Medical Devices"
+    ],
+    "tags": [
+      "Medical Devices",
+      "Consumer Health Services",
+      "AI"
+    ],
+    "regions": [
+      "United States of America",
+      "America / Canada",
+      "Remote",
+      "Partly Remote"
+    ],
+    "locations": [
+      "San Francisco"
+    ],
+    "badges": [
+      "highlightWomen",
+      "isHiring"
+    ],
+    "isHiring": true,
+    "jobsCount": 3,
+    "jobTitles": [
+      "Computer Vision/Deep Learning Scientist",
+      "Senior Software Engineer - Cloud",
+      "Manufacturing Engineer"
+    ],
+    "founders": [
+      "Shadi Saberi (Founder/CTO)"
+    ],
+    "founderNames": [
+      "Shadi Saberi"
+    ],
+    "founderTitles": [
+      "Founder/CTO"
+    ],
+    "founderLinkedinUrls": [
+      "https://www.linkedin.com/in/ssaberig"
+    ],
+    "contactPageUrl": "https://isonohealth.com/contact-us/",
+    "yearFounded": 2016,
+    "twitterUrl": "https://twitter.com/isonohealth",
+    "linkedinUrl": "https://www.linkedin.com/company/isono-health/",
+    "searchQuery": "artificial intelligence"
+  }
+]
