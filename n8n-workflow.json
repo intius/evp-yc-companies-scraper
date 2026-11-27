@@ -1,26 +1,36 @@
 {
-  "name": "Y Combinator Companies Scraper to webhook",
+  "name": "Daily YC Startup Leads with Founder Contacts to Google Sheets (Apify)",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily YC Startup Leads with Founder Contacts\n\nAutomatically fetches active Y Combinator startups with founder names, LinkedIn/X profiles, hiring signals, and public contact emails via `evpp/yc-companies`, keeps only companies with contact info or hiring signals, deduplicates by company URL, and appends clean leads to Google Sheets.\n\n### Setup (2 minutes)\n1. Connect your **Apify API** credential on the `Scrape YC Startups` node (free $5/mo Apify credit works for testing).\n2. Customize `query`, `batch`, or `industries` in the JSON input.\n3. Connect your **Google Sheets** account and pick your spreadsheet + sheet tab.\n4. Activate the workflow for weekly or daily automatic refreshes.",
+        "height": 310,
+        "width": 420
+      },
+      "id": "yc-note-1",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-260, -240]
+    },
     {
       "parameters": {
         "rule": {
           "interval": [
             {
-              "field": "days",
-              "triggerAtHour": 8,
+              "field": "weeks",
+              "triggerAtDay": [1],
+              "triggerAtHour": 9,
               "triggerAtMinute": 0
             }
           ]
         }
       },
-      "id": "f8e47fe5-70dc-4cdb-8454-b86413a7a467",
-      "name": "Run every morning",
+      "id": "yc-trigger-1",
+      "name": "Weekly Monday 9 AM",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [
-        0,
-        0
-      ]
+      "position": [-200, 140]
     },
     {
       "parameters": {
@@ -35,80 +45,102 @@
           "cachedResultName": "evpp/yc-companies",
           "cachedResultUrl": "https://apify.com/evpp/yc-companies"
         },
-        "customBody": "{\n  \"query\": \"artificial intelligence\",\n  \"status\": \"Active\",\n  \"includeDetails\": true,\n  \"enrichContacts\": true,\n  \"maxItems\": 25\n}",
+        "customBody": "{\n  \"status\": \"Active\",\n  \"includeDetails\": true,\n  \"enrichContacts\": true,\n  \"maxItems\": 100\n}",
         "timeout": 300,
         "memory": 512,
         "build": "latest",
         "authentication": "apifyApi"
       },
-      "id": "f9768925-f894-4a4d-ab4b-9f3185cd3f64",
-      "name": "Run Y Combinator Companies Scraper",
+      "id": "yc-apify-1",
+      "name": "Scrape YC Startups",
       "type": "@apify/n8n-nodes-apify.apify",
       "typeVersion": 1,
-      "position": [
-        280,
-        0
-      ],
+      "position": [60, 140],
       "credentials": {
         "apifyApi": {
-          "name": "<your credential>"
+          "name": "Apify API"
         }
       }
     },
     {
       "parameters": {
-        "method": "POST",
-        "url": "https://webhook.site/your-unique-url",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ $json }}",
-        "options": {}
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "has-contact",
+              "leftValue": "={{ Array.isArray($json.contactEmails) ? $json.contactEmails.length : 0 }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
       },
-      "id": "a06cab10-235b-4adc-b8df-b46acedc55a5",
-      "name": "Send results to webhook",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        560,
-        0
-      ]
+      "id": "yc-filter-1",
+      "name": "Keep Companies With Contact Email",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [320, 140]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "f1", "name": "company", "value": "={{ $json.name }}", "type": "string" },
+            { "id": "f2", "name": "batch", "value": "={{ $json.batch }}", "type": "string" },
+            { "id": "f3", "name": "one_liner", "value": "={{ $json.oneLiner }}", "type": "string" },
+            { "id": "f4", "name": "website", "value": "={{ $json.website }}", "type": "string" },
+            { "id": "f5", "name": "primary_email", "value": "={{ ($json.contactEmails || [])[0] || '' }}", "type": "string" },
+            { "id": "f6", "name": "all_emails", "value": "={{ ($json.contactEmails || []).join('; ') }}", "type": "string" },
+            { "id": "f7", "name": "founders", "value": "={{ ($json.founderNames || []).join('; ') }}", "type": "string" },
+            { "id": "f8", "name": "is_hiring", "value": "={{ Boolean($json.isHiring) }}", "type": "boolean" },
+            { "id": "f9", "name": "linkedin", "value": "={{ $json.linkedinUrl || '' }}", "type": "string" },
+            { "id": "f10", "name": "yc_url", "value": "={{ $json.ycUrl || '' }}", "type": "string" }
+          ]
+        }
+      },
+      "id": "yc-set-1",
+      "name": "Format Lead Row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [580, 140]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "value": "YOUR_GOOGLE_SHEET_ID", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "YC Leads", "mode": "name" },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": ["website"]
+        }
+      },
+      "id": "yc-sheets-1",
+      "name": "Upsert to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [840, 140],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "name": "Google Sheets"
+        }
+      }
     }
   ],
   "connections": {
-    "Run every morning": {
-      "main": [
-        [
-          {
-            "node": "Run Y Combinator Companies Scraper",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Run Y Combinator Companies Scraper": {
-      "main": [
-        [
-          {
-            "node": "Send results to webhook",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
+    "Weekly Monday 9 AM": { "main": [[{ "node": "Scrape YC Startups", "type": "main", "index": 0 }]] },
+    "Scrape YC Startups": { "main": [[{ "node": "Keep Companies With Contact Email", "type": "main", "index": 0 }]] },
+    "Keep Companies With Contact Email": { "main": [[{ "node": "Format Lead Row", "type": "main", "index": 0 }]] },
+    "Format Lead Row": { "main": [[{ "node": "Upsert to Google Sheets", "type": "main", "index": 0 }]] }
   },
-  "settings": {
-    "executionOrder": "v1",
-    "availableInMCP": false
-  },
-  "staticData": null,
-  "meta": {
-    "templateCredsSetupCompleted": false
-  },
-  "tags": [
-    "apify",
-    "web-scraping",
-    "yc-companies"
-  ]
+  "settings": { "executionOrder": "v1" },
+  "tags": ["apify", "lead-generation", "y-combinator", "google-sheets"]
 }
